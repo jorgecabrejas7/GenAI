@@ -121,9 +121,11 @@ def main() -> int:
                 if len(set(pi)) < 2:   # a reference drawn from one panel has no real-vs-real spread
                     continue
                 draws.append(ratios(list(gi), list(pi)))
-            d = pd.DataFrame(draws)
+            d = pd.DataFrame(draws, columns=list(point))
             for m in point:
-                lo, hi = np.nanpercentile(d[m], [2.5, 97.5])
+                # --n-boot 0: point and leave-one-panel-out only (the FID draws
+                # cost 6 scipy sqrtm on 2048-d covariances each, ~hours per cell)
+                lo, hi = np.nanpercentile(d[m], [2.5, 97.5]) if len(d) else (np.nan, np.nan)
                 lv = [x[m] for x in lopo]
                 rows.append({"model": name, "level": level, "metric": m, "ratio": point[m],
                              "ci_lo": lo, "ci_hi": hi,
