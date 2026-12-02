@@ -534,6 +534,7 @@ Run with `pytest tests/`. Known pre-existing failures are listed in `AGENTS.md`.
 | `docs/vae_architecture.md` | VAE model family and the `engine.py` train/eval data flow. |
 | `docs/ldm_training.md` | How to launch, resume, and babysit an LDM run (tmux recipes). |
 | `docs/metrics_guide.md` | Every training/eval metric: formula, healthy range, what to do. (Spanish.) |
+| `docs/restore/` | `RESTORE.md`: the one prompt that rebuilds spark-jorge from the 2026-11-30 backup (archives, restore steps, env rebuild, agent relaunch, where the work stopped), plus the conda/pip exports of the poregen and segfm envs and the driver version from before the format. |
 | `docs/eval_methodology.md` | eval v4: the manifest contract, every metric, the eleven assessments and the real-volume floor — the paper methods reference. |
 
 ---
